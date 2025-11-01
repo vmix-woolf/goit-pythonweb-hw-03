@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Повідомлення</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="container mt-4">
+      <h1>Збережені повідомлення</h1>
+      {% if messages %}
+        <ul class="list-group mt-3">
+          {% for time, msg in messages.items() %}
+            <li class="list-group-item">
+              <strong>{{ msg.username }}</strong> ({{ time }})<br />
+              {{ msg.message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Немає жодного повідомлення</p>
+      {% endif %}
+      <a class="btn btn-primary mt-3" href="/message">Назад до форми</a>
+    </div>
+  </body>
+</html>
