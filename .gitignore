@@ -1,0 +1,18 @@
+.git
+
+__pycache__/
+*.pyc
+
+.venv/
+.env/
+
+poetry.lock
+
+.vscode/
+.idea/
+
+# MacOS system files
+.DS_Store
+
+# Storage data
+storage/data.json
